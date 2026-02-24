@@ -1,0 +1,294 @@
+:root {
+  /* # Colors */
+  /* ### Primary */
+
+  --Linear-gradient: linear-gradient(
+    to right,
+    rgba(162, 166, 241, 0.89),
+    rgb(105, 109, 221)
+  );
+
+  /* ### Neutral */
+  --white: white;
+  --Blue-50: hsl(240, 78%, 98%);
+  --Gray-550: hsla(230, 12%, 91%, 0.967);
+  --Gray-600: hsla(230, 5%, 76%, 0.873);
+  --Gray-600: hsla(229, 8%, 57%, 0.873);
+  --Gray-650: hsl(233, 13%, 49%);
+  --Gray-700: hsl(232, 13%, 33%);
+  --Purple-400: #a2a6f1ff;
+  --Purple-600: #696dddff;
+}
+
+*,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+  font-size: clamp(0.625rem, 0.4297rem + 0.625vw, 0.9375rem);
+  background: var(--Blue-50);
+  min-height: 100vh;
+}
+body::before {
+  content: url(./images/bg-top.svg);
+  top: 0;
+  left: 75%;
+  width: 100%;
+  position: absolute;
+  z-index: -1;
+}
+body::after {
+  content: url(./images/bg-bottom.svg);
+  top: 75%;
+  left: 0;
+  width: 100%;
+  position: absolute;
+  z-index: -1;
+}
+li {
+  list-style: none;
+}
+
+/* ************* */
+h1 {
+  color: var(--Gray-650);
+  font-size: clamp(0.9375rem, 0.7422rem + 0.625vw, 1.25rem);
+}
+/* **************Start Toggle Section************* */
+
+.toggle-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 1%;
+  margin: 25px;
+}
+
+.toggle-description {
+  color: var(--Gray-600);
+}
+/* ************** End Toggle Section************* */
+
+/* ************** Main Section************* */
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.learnMore-btn {
+  text-transform: uppercase;
+  color: var(--white);
+  letter-spacing: 2px;
+  background: var(--Linear-gradient);
+  border-radius: 5px;
+  border: none;
+  padding: 10px;
+  margin: 20px 0;
+  font-weight: 700;
+  font-size: clamp(0.625rem, 0.5469rem + 0.25vw, 0.75rem);
+  width: 100%;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+.learnMore-btn:hover {
+  background: var(--white);
+  outline: 1px solid var(--Purple-600);
+  color: var(--Purple-600);
+}
+
+#professional-btn {
+  background: var(--white);
+  color: var(--Purple-600);
+}
+#professional-btn:hover {
+  background: var(--Linear-gradient);
+  outline: 1px solid var(--white);
+  color: var(--white);
+}
+
+/* Basic and Master Styling */
+
+.basic-section,
+.master-section {
+  background: var(--white);
+  color: var(--Gray-700);
+  min-height: 250px;
+  min-width: 200px;
+}
+#professional-section {
+  min-height: 300px;
+  min-width: 200px;
+  color: var(--white);
+  border-radius: 10px;
+  color: var(--white);
+  background: var(--Linear-gradient);
+  padding: 20px;
+}
+#professional-section li {
+  color: var(--white);
+}
+.basic-section,
+.master-section,
+.professional-section {
+  padding: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+.basic-section {
+  border-radius: 10px 0 0 10px;
+}
+.master-section {
+  border-radius: 0 10px 10px 0;
+}
+.title-section {
+  font-size: clamp(0.625rem, 0.4297rem + 0.625vw, 0.9375rem);
+}
+.price {
+  font-size: clamp(2.1875rem, 1.7969rem + 1.25vw, 2.8125rem);
+  padding: 10% 10% 10% 2%;
+}
+.dollar-style {
+  font-size: clamp(1.25rem, 0.8594rem + 1.25vw, 1.875rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 10%;
+}
+ul li {
+  border-bottom: 1px solid var(--Gray-550);
+  padding: 10px 50px;
+  color: var(--Gray-650);
+  font-weight: 700;
+  font-size: clamp(0.625rem, 0.5469rem + 0.25vw, 0.75rem);
+}
+ul li:first-child {
+  border-top: 1px solid var(--Gray-550);
+}
+/* ************** End Main Section************* */
+
+/* **************Toggle Styling************* */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 80px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.toggle-switch input[type="checkbox"] {
+  display: none;
+}
+
+.toggle-switch-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--Linear-gradient);
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 2px var(--Linear-gradient);
+  transition: background-color 0.3s ease-in-out;
+}
+.toggle-switch-background:hover {
+  filter: brightness(130%) saturate(60%);
+}
+.toggle-switch-handle {
+  position: absolute;
+  top: 5px;
+  left: 45px;
+  width: 30px;
+  height: 30px;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease-in-out;
+}
+
+.toggle-switch::before {
+  content: "";
+  position: absolute;
+  top: -25px;
+  right: -35px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #aaa;
+  text-shadow: 1px 1px #fff;
+  transition: color 0.3s ease-in-out;
+}
+
+.toggle-switch input[type="checkbox"]:checked + .toggle-switch-handle {
+  transform: translateX(45px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2), 0 0 0 3px #05c46b;
+}
+
+.toggle-switch input[type="checkbox"]:checked + .toggle-switch-background {
+  background: var(--Linear-gradient);
+  box-shadow: inset 0 0 0 2px var(--Linear-gradient);
+}
+
+.toggle-switch input[type="checkbox"]:checked + .toggle-switch:before {
+  content: "On";
+  color: #05c46b;
+  right: -15px;
+}
+
+.toggle-switch
+  input[type="checkbox"]:checked
+  + .toggle-switch-background
+  .toggle-switch-handle {
+  transform: translateX(-40px);
+}
+
+/* ************** End Toggle Styling************* */
+
+/* *************** Media Query ************** */
+@media (max-width: 700px) {
+  .main {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #professional-section {
+    padding: 10px;
+  }
+  .basic-section,
+  .master-section {
+    border-radius: 10px;
+  }
+  .toggle-switch-handle {
+    width: 15px;
+    height: 15px;
+  }
+  .toggle-switch-background {
+    width: 65%;
+    height: 65%;
+  }
+  .toggle-switch
+    input[type="checkbox"]:checked
+    + .toggle-switch-background
+    .toggle-switch-handle {
+    transform: translateX(-22px);
+  }
+  .toggle-switch {
+    display: flex;
+    align-items: center;
+  }
+  .toggle-switch-handle {
+    left: 30px;
+  }
+}
